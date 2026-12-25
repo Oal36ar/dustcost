@@ -1,6 +1,6 @@
 {
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const PRICE = {Kenya: .175, 'South Africa': .108, Ghana: .14, Morocco: .111, Nigeria: .05, Egypt: .039, 'United Arab Emirates': .12};
+const PRICE = {'South Africa': .149, Ghana: .186, Nigeria: .15, Egypt: .052, 'United Arab Emirates': .12};      // official business tariffs in USD; sources in docs/references.md
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const FIELDS = ['kwp', 'cur', 'price', 'cc', 'pw', 'now', 'ml', 'md', 'sell', 'lim', 'self', 'use', 'shape', 'net', 'tilt', 'az', 'mount', 'inv'], Z90 = 1.2816, FONT = '"Atkinson Hyperlegible Next", system-ui, sans-serif';
 const tiles = new Map(); let priced = null;
@@ -147,7 +147,7 @@ function near(la, lo) { let b, d = 1e9; for (const c of cities) { const q = (c[2
 function setPt(la, lo, name, country) {
   const n = near(la, lo), moved = Math.abs(la - pt.la) + Math.abs(lo - pt.lo) > .05; pt = {la, lo, name: name || (n && n.km < 250 ? (n.km < 15 ? '' : Math.round(n.km) + ' km from ') + n.c[0] + ', ' + n.c[1] : 'Remote location')};
   if (moved) $('ml').value = $('md').value = '';          // a reading belongs to one place
-  const k = country || (n && n.km < 250 && n.c[1]); if (!priceTouched && $('cur').value.trim() === 'USD') { $('price').value = PRICE[k] || .15; $('pnote').textContent = PRICE[k] ? 'business average here' : 'your tariff or diesel cost'; } save(); show();
+  const k = country || (n && n.km < 250 && n.c[1]); if (!priceTouched && $('cur').value.trim() === 'USD') { $('price').value = PRICE[k] || .15; $('pnote').textContent = PRICE[k] ? 'official business tariff' : 'your tariff or diesel cost'; } save(); show();
 }
 const save = () => { try { localStorage.dustcost = JSON.stringify({pt, f: FIELDS.map(i => $(i).value), t: priceTouched}); } catch {} };
 function find() {

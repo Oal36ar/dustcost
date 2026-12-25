@@ -60,6 +60,17 @@ The files in this repository hold averaged or simplified versions of these sourc
 - [NASA POWER](https://power.larc.nasa.gov): sunlight, rain, temperature, humidity, wind
 - [PVDAQ](https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/systems_20250729.csv): output of US solar systems. [Dataset page](https://doi.org/10.25984/1846021), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [UCI ElectricityLoadDiagrams20112014](https://archive.ics.uci.edu/ml/datasets/ElectricityLoadDiagrams20112014): electricity use in Portugal, in the hourly version by [Lai and others](https://github.com/laiguokun/multivariate-time-series-data). By Artur Trindade, [doi:10.24432/C58C86](https://doi.org/10.24432/C58C86), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Suggested electricity prices on the page, listed below
+
+| Country | Official tariff used | Per kWh | USD |
+|---|---|---|---|
+| South Africa | [Eskom 2026/27](https://www.eskom.co.za/distribution/wp-content/uploads/2026/07/Eskom-Tariff-booklet_Final.pdf), Businessrate 1 to 3, all charges that are per kWh | ZAR 2.6453 | 0.149 |
+| Ghana | [PURC, from 1 July 2026](https://purc.com.gh/attachment/346541-20260729120703.pdf), non-residential, above 300 kWh a month | GHS 2.2404 | 0.186 |
+| Nigeria | [NERC, May 2026](https://nerc.gov.ng/wp-content/uploads/2026/05/IE_MYTO_MAY_2026.pdf), Ikeja Electric in Ogun State, Band A | NGN 209.50 | 0.150 |
+| Egypt | [EgyptERA, from April 2026](https://egyptera.org/en/TarrifApril2026.aspx), commercial, above 1,000 kWh a month | EGP 2.79 | 0.052 |
+
+These are before tax and leave out fixed charges, at the [exchange rates](https://www.exchangerate-api.com) of 25 December 2026. In South Africa, a business with solar connected to the grid must use a time-of-use tariff, so its real price changes through the day. In Nigeria, bands B to E pay about NGN 31 to 70. The UAE price is DEWA's top business tariff. For all other countries the page starts at 0.15, a placeholder with no source.
+
 - [pvlib](https://pvlib-python.readthedocs.io), [NumPyro](https://num.pyro.ai), [JAX](https://docs.jax.dev)
 - [GeoNames](https://www.geonames.org): city names and positions on the page. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [Natural Earth](https://www.naturalearthdata.com): borders on the page. Public domain
