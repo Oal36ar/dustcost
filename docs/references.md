@@ -54,8 +54,12 @@ Titles, authors and years were checked against [OpenAlex](https://openalex.org) 
 
 ## Data and software
 
-- Copernicus Atmosphere Monitoring Service (dust), through the [Open-Meteo](https://open-meteo.com) public archive
+The files in this repository hold averaged or simplified versions of these sources. Their own terms apply, not the MIT licence of the code.
+
+- Copernicus Atmosphere Monitoring Service (dust), through the [Open-Meteo](https://open-meteo.com) public archive ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Contains modified Copernicus Atmosphere Monitoring Service information 2023 to 2026, under the [Copernicus licence](https://ads.atmosphere.copernicus.eu/licences/licence-to-use-copernicus-products)
 - [NASA POWER](https://power.larc.nasa.gov): sunlight, rain, temperature, humidity, wind
-- [PVDAQ](https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/systems_20250729.csv): output of US solar systems
-- [UCI ElectricityLoadDiagrams20112014](https://archive.ics.uci.edu/ml/datasets/ElectricityLoadDiagrams20112014): electricity use in Portugal, in the hourly version by [Lai and others](https://github.com/laiguokun/multivariate-time-series-data)
-- [pvlib](https://pvlib-python.readthedocs.io), [NumPyro](https://num.pyro.ai), [JAX](https://docs.jax.dev), [GeoNames](https://www.geonames.org), [Natural Earth](https://www.naturalearthdata.com)
+- [PVDAQ](https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/systems_20250729.csv): output of US solar systems. [Dataset page](https://doi.org/10.25984/1846021), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [UCI ElectricityLoadDiagrams20112014](https://archive.ics.uci.edu/ml/datasets/ElectricityLoadDiagrams20112014): electricity use in Portugal, in the hourly version by [Lai and others](https://github.com/laiguokun/multivariate-time-series-data). By Artur Trindade, [doi:10.24432/C58C86](https://doi.org/10.24432/C58C86), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [pvlib](https://pvlib-python.readthedocs.io), [NumPyro](https://num.pyro.ai), [JAX](https://docs.jax.dev)
+- [GeoNames](https://www.geonames.org): city names and positions on the page. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Natural Earth](https://www.naturalearthdata.com): borders on the page. Public domain

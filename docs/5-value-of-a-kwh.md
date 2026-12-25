@@ -53,7 +53,7 @@ The shapes and the day-to-day spread came from 161 other customers in the same d
 
 ## Earlier work
 
-An [NREL paper (2024)](https://doi.org/10.1016/j.renene.2024.120317) finds that undersized inverters hide at most about 1 percentage point of dust loss. The [IEA fact sheet on soiling](https://iea-pvps.org/wp-content/uploads/2025/09/Fact-Sheet-Task-1316-Soiling.pdf) notes that constrained grids reduce the loss an owner sees. A quick search found no study that prices dust by self-use and export; that is not proof that none exists. We read these through search extracts, not in full.
+An [NREL paper (2024)](https://doi.org/10.1016/j.renene.2024.120317) finds that in the mainland US, at inverter sizes typical today, undersized inverters hide at most about 1 percentage point of dust loss. It adds that smaller inverters could hide more. The [IEA fact sheet on soiling](https://iea-pvps.org/wp-content/uploads/2025/09/Fact-Sheet-Task-1316-Soiling.pdf) notes that constrained grids reduce the loss an owner sees. A quick search found no study that prices dust by self-use and export; that is not proof that none exists. We read these through search extracts, not in full.
 
 Customer data: [UCI ElectricityLoadDiagrams20112014](https://archive.ics.uci.edu/ml/datasets/ElectricityLoadDiagrams20112014), in the hourly version by [Lai et al.](https://github.com/laiguokun/multivariate-time-series-data)
 

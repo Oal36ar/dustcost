@@ -105,4 +105,4 @@ Each chapter ends with the commands for its own tests.
 
 ## Cite and reuse
 
-Citation details are in [`CITATION.cff`](CITATION.cff). Code is MIT. Data keeps its providers' terms, so check them before commercial use: Copernicus Atmosphere Monitoring Service, Open-Meteo, NASA POWER, PVDAQ, GeoNames and Natural Earth.
+Citation details are in [`CITATION.cff`](CITATION.cff). Code is MIT. Data keeps its providers' terms, which are listed with each source in [References](docs/references.md#data-and-software).
