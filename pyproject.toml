@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "dustcost"
+version = "0.3.0a1"
+description = "What does it cost to leave solar panels dirty, anywhere on Earth?"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["numpy", "xarray", "zarr", "fsspec", "s3fs", "dask", "omfiles", "pandas", "pvlib>=0.11"]
+[project.optional-dependencies]
+train = ["jax", "numpyro", "scikit-learn"]
+dev = ["pytest", "global-land-mask"]
+[project.scripts]
+dustcost = "dustcost.__main__:main"
+[tool.setuptools]
+packages = ["dustcost"]
+[tool.setuptools.package-data]
+dustcost = ["weights.npz"]

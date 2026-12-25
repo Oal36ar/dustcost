@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar dust cost map</title>
+<meta name="claude:search" content="An interactive scientific world map of the energy solar panels lose to dust, predicted by physics-informed machine learning. Pick a city, tap the map or paste coordinates, enter system size and electricity price, and see the likely loss as a range, the cheapest cleaning schedule and the odds that cleaning pays. Add one field reading and the prediction updates. Set export prices, limits and net metering, or open a CSV of daily solar readings, processed on the device, to see what dust cost that system. Laid out like a research paper figure, with benchmarks and field data. A solar soiling and cleaning calculator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=STIX+Two+Text:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121517);--ink:light-dark(#16191c,#eceae6);--soft:light-dark(#565d63,#a7adb1);--line:light-dark(#d5d8da,#363c40);--field:light-dark(#f4f4f2,#1b1f22);--model:light-dark(#a8571b,#c9803a);--real:light-dark(#1f5fa8,#4a8fd6);--realtext:light-dark(#1f5fa8,#7db4ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}::selection{background:light-dark(#cfe0f3,#2b4a6b)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums;accent-color:var(--real)}
+main,header,footer{max-width:1240px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left))}
+h1,h2,h3,.finding{font-family:"STIX Two Text",Georgia,serif;font-weight:500;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08}h2{font-size:clamp(26px,2.9vw,34px);line-height:1.18}h3{font-size:21px;line-height:1.28;letter-spacing:0}
+p{margin:.6em 0;max-width:66ch;text-wrap:pretty}a{color:var(--realtext);text-underline-offset:3px}section{margin-top:clamp(52px,7vw,92px)}
+header{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px 48px;align-items:end;padding-top:clamp(22px,3vw,38px)}header p{margin:.5em 0 0;color:var(--soft)}
+label{font-size:15px;font-weight:600;display:block}label small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+input,select,button{font:inherit;min-height:44px;border-radius:4px;border:1px solid light-dark(#8b9297,#6d757a);padding:8px 11px;background:var(--bg);color:var(--ink);width:100%}label input,label select{margin-top:5px;font-weight:400}
+button{width:auto;flex:none;padding-inline:16px;font-weight:600;cursor:pointer}button.go{background:var(--ink);border-color:var(--ink);color:var(--bg)}button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--real);outline-offset:2px}
+.search{display:flex;gap:8px;margin-top:5px}figure{margin:0}figcaption{font-size:15px;line-height:1.5;color:var(--soft);max-width:78ch;margin-top:12px}figcaption b{color:var(--ink);font-weight:600}
+#mapf{margin-top:24px}.tools{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between;margin-bottom:10px}.seg{display:flex}.seg button:first-child{border-radius:4px 0 0 4px}.seg button:last-child{border-radius:0 4px 4px 0;margin-left:-1px}
+#key{font-size:14px;width:min(100%,330px)}#key i{display:block;height:12px;margin:4px 0 2px;border:1px solid var(--line)}#key span{display:flex;justify-content:space-between}
+#mapw{position:relative;touch-action:pan-y}#map{display:block;width:100%;cursor:crosshair}#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+#zoom{position:absolute;right:12px;top:12px;display:grid}#zoom button{width:44px;font-size:21px;padding:0}#zoom button+button{margin-top:-1px}
+#hov{min-height:1.5em;font-size:15px;color:var(--soft)}#mapcap{margin-top:0}
+.site{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(28px,5vw,72px)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;align-items:end}fieldset{border:1px solid var(--real);border-radius:4px;margin:26px 0 0;padding:8px 16px 16px}legend{font-weight:600;padding:0 6px;color:var(--realtext)}fieldset p{font-size:15px;margin:0 0 10px;color:var(--soft)}fieldset .fields{margin-top:0}
+.finding{font-size:clamp(27px,3.5vw,42px);line-height:1.2;margin:.1em 0 .35em}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin:26px 0 0}dt{font-size:15px;color:var(--soft)}dd{margin:0;font-size:20px;font-weight:600;line-height:1.3}dd small{display:block;font-size:15px;font-weight:400;color:var(--soft);line-height:1.45;margin-top:3px}
+.four{grid-template-columns:repeat(2,minmax(0,1fr))}details.ex{border-block:1px solid var(--line);margin-top:22px}details.ex p{font-size:15px;color:var(--soft);margin:0 0 12px}details.ex .fields{margin:0 0 16px}#exmsg{color:var(--ink);background:var(--field);padding:10px 12px;border-radius:4px}#exmsg:empty,#onote:empty{display:none}.wide{grid-column:1/-1}
+#drop{border:1px dashed light-dark(#8b9297,#6d757a);border-radius:4px;padding:18px;margin-top:18px}#drop.over{border-color:var(--real);border-style:solid;background:var(--field)}#drop p{margin:0 0 12px;font-size:15px;color:var(--soft)}#drop .row{display:flex;flex-wrap:wrap;gap:8px}#file{position:absolute;width:1px;height:1px;min-height:0;opacity:0;overflow:hidden;padding:0;border:0}label.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer;font-size:inherit}#file:focus-visible+label.btn{outline:3px solid var(--real);outline-offset:2px}
+#obar{height:4px;background:var(--line);margin-top:14px;max-width:420px}#obar i{display:block;height:100%;width:0;background:var(--model)}#own figure{margin-top:40px}#own h3+p{margin:.3em 0 .6em;font-size:16px;color:var(--soft)}#onote{margin:28px 0 0;padding:0 0 0 1.2em;font-size:15px;color:var(--soft);max-width:70ch}#onote li+li{margin-top:.35em}#oex{border-top:1px solid var(--line);padding-top:18px}#oex table{max-width:560px}
+#warn{background:var(--field);padding:12px 16px;border-radius:4px;max-width:none}#warn:empty{display:none}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(28px,5vw,64px)}.pair h3+p{margin-top:.3em;font-size:16px;color:var(--soft)}
+svg{width:100%;display:block;touch-action:pan-y;font:14px "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow:visible}svg text{fill:var(--ink)}svg .s{fill:var(--soft)}.g{stroke:var(--line);stroke-width:1}.tip{min-height:3.1em;font-size:15px;color:var(--soft);margin:.4em 0 0}
+.flow{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 44px}.flow li{position:relative;border-top:3px solid var(--line);padding-top:14px}.flow li.m{border-color:var(--model)}.flow li.r{border-color:var(--real)}.flow p{font-size:16px;margin:.35em 0 0}.flow li+li::before{content:"";position:absolute;left:-30px;top:-8px;width:13px;height:13px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.eq{font-family:"STIX Two Text",Georgia,serif;font-size:clamp(19px,2.3vw,26px);line-height:1.5;margin:30px 0 0;max-width:none;overflow-wrap:anywhere}.eq .m{color:light-dark(#a8571b,#dd9a58)}.eq .r{color:var(--realtext)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;padding:7px 14px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}.scroll{overflow-x:auto}summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+code,pre{font:15px/1.6 ui-monospace,Menlo,Consolas,monospace}pre{background:var(--field);padding:14px 16px;border-radius:4px;overflow-x:auto;margin:.8em 0}
+footer{margin-top:80px;padding-block:24px 48px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+@media(max-width:860px){header,.site,.pair{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:minmax(0,1fr);gap:26px}.flow li+li::before{left:4px;top:-20px;transform:rotate(135deg)}dl{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){body{font-size:16px}dl{grid-template-columns:minmax(0,1fr)}.seg{width:100%}.seg button{flex:1 1 0;padding-inline:6px}}
+</style></head><body>
+<header><div><h1>What dust costs solar power</h1><p>A machine-learned map of the energy panels lose when nobody cleans them. Pick any place on land to price it, or <a href="#own">check your own system’s readings</a>.</p></div>
+<div><label for="q">Find a place</label><div class="search"><input id="q" list="cities" placeholder="City, or 13.51, 2.11" autocomplete="off"><datalist id="cities"></datalist><button class="go" id="go">Show</button></div></div></header>
+<main>
+<figure id="mapf"><div class="tools"><div class="seg" role="group" aria-label="Map layer"><button id="l0" aria-pressed="true">Energy lost</button><button id="l1" aria-pressed="false">Where the model has evidence</button></div><div id="key"></div></div>
+<div id="mapw"><canvas id="map" role="img" aria-label="World map of predicted yearly energy lost to dust. Use the search box to pick a place without the map."></canvas><div id="load">Loading the map</div><div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div></div>
+<div id="hov"></div><figcaption id="mapcap"></figcaption></figure>
+
+<section class="site"><div><h2 id="where">Niamey, Niger</h2><p id="coord" style="color:var(--soft);margin:.2em 0 0"></p>
+<form id="f"><div class="fields">
+<label>System size<small>kWp</small><input id="kwp" type="number" min="0.1" step="any" value="100"></label>
+<label>Currency<small>label only</small><input id="cur" value="USD" maxlength="5"></label>
+<label>Price of one kWh<small id="pnote">your tariff or diesel cost</small><input id="price" type="number" min="0" step="any" value="0.15"></label>
+<label>Cost to clean a panel<small>labour, water, travel</small><input id="cc" type="number" min="0" step="any" value="0.3"></label>
+<label>Panel size<small>watts</small><input id="pw" type="number" min="50" step="any" value="550"></label>
+<label>You clean every<small>days, 365 = never</small><input id="now" type="number" min="7" max="365" value="365"></label></div>
+<details class="ex" id="ex"><summary>Do you sell power to the grid?</summary><p>Dust takes the last kWh of each hour, which is usually one you would have sold. Take these from your bill; rules change too often for us to guess them.</p><div class="fields">
+<label>Paid per kWh sold<small>blank = same as price</small><input id="sell" type="number" min="0" step="any"></label>
+<label>Most the grid takes<small>kW, blank = no limit</small><input id="lim" type="number" min="0" step="any"></label>
+<label>Solar used on site<small>%, from your inverter app</small><input id="self" type="number" min="0" max="100" step="any"></label>
+<label>Or power used per day<small>kWh</small><input id="use" type="number" min="0" step="any"></label>
+<label>When you use power<small>typical day</small><select id="shape"><option value="mixed">Not sure</option><option value="home">Like a home</option><option value="business">Like a business</option><option value="constant">Day and night</option></select></label>
+<label>Sales offset purchases<small>net metering period</small><select id="net"><option value="hour">Hour by hour</option><option value="month">Over a month</option><option value="year">Over a year</option></select></label></div><p id="exmsg" role="status"></p></details>
+<fieldset><legend>Measured it yourself?</legend><p>Add one reading and the model learns from it. Compare a clean row with a dirty one.</p><div class="fields">
+<label>Average loss<small>%</small><input id="ml" type="number" min="0.1" max="90" step="any" placeholder="e.g. 9"></label>
+<label>Between cleanings<small>days</small><input id="md" type="number" min="7" max="365" step="any" placeholder="e.g. 30"></label></div></fieldset></form></div>
+<div><div aria-live="polite"><p id="lead" style="margin:0"></p><p class="finding" id="big"></p><p id="rng"></p></div>
+<figure><svg id="post" height="190" role="img" aria-label="Probability of each yearly cost"></svg></figure><dl id="nums"></dl><p id="warn"></p><p><button id="copy">Copy this result</button></p></div></section>
+
+<section class="pair"><figure><h3 id="ch-h">Clean too often and you overpay. Too rarely and dust wins.</h3><p class="tip" id="tip"></p><svg id="ch" height="310" role="img" aria-label="Yearly cost against days between cleanings"></svg></figure>
+<figure><h3 id="mh">Dirtiest months</h3><p class="tip">Average energy lost each month if only rain washes the panels. Middle estimate.</p><svg id="mon" height="310" role="img" aria-label="Energy lost by month"></svg></figure></section>
+
+<section class="site" id="own"><div><h2>What did dust cost your own system?</h2><p>Open a file of daily readings. The model compares each day with the sunlight that fell there, then looks for the slow fall and sudden jump that dust leaves.</p>
+<div id="drop"><p>Your file is read on this device and never sent anywhere. It needs a <b>date</b> and a <b>kWh</b> column, 45 days or more, between January 2023 and September 2026. Add a <b>cleaned</b> column with “yes” on wash days if you can.</p><div class="row"><input type="file" id="file" accept=".csv,.txt,.tsv,text/csv,text/plain"><label class="btn" for="file">Choose a CSV file</label><button id="demo" type="button">Try the example</button></div></div>
+<p id="ouse" style="font-size:15px"></p>
+<div class="fields"><label>Panel tilt<small>degrees, blank = typical</small><input id="tilt" type="number" min="0" max="90" step="any"></label>
+<label>Panels face<small>main direction</small><select id="az"><option value="">The equator</option><option value="90">East</option><option value="135">South-east</option><option value="180">South</option><option value="225">South-west</option><option value="270">West</option><option value="315">North-west</option><option value="0">North</option><option value="45">North-east</option></select></label>
+<label>Mounting<small>roofs run hotter</small><select id="mount"><option value="ground">Open frame</option><option value="roof">Close to a roof</option><option value="track">Sun tracker</option></select></label>
+<label>Inverter size<small>kW, blank = typical</small><input id="inv" type="number" min="0" step="any"></label></div></div>
+<div><div aria-live="polite"><p id="olead" style="margin:0">Your result appears here. The example shows what to expect.</p><p class="finding" id="obig"></p><p id="orng"></p></div><div id="obar" hidden><i></i></div>
+<div id="ores" hidden><dl id="onums"></dl>
+<figure><h3>Share of output lost to dust, day by day</h3><p>Brown: the model, with its 80% range. Blue marks along the bottom: rain. Triangles: days you marked as cleaned.</p><svg id="oloss" height="260" role="img" tabindex="0" aria-describedby="otip" aria-label="Share of output lost to dust each day. Use the left and right arrow keys to read single days."></svg><p class="tip" id="otip" aria-live="polite"></p></figure>
+<figure><h3>Your readings against a clean system</h3><p>Each blue dot is one day you measured. The brown line is what dust alone explains. Hollow dots looked like faults and were left out.</p><svg id="odots" height="260" role="img" aria-label="Measured output as a share of clean output, each day"></svg></figure><ul id="onote"></ul><p><button id="ocopy" type="button">Copy this result</button></p></div></div></section>
+
+<section><h2>Physics does the arithmetic. Machine learning corrects it.</h2>
+<ol class="flow"><li><h3>Satellite-era data</h3><p>Three years of daily dust, rain, sun, humidity and wind for 97,241 land cells.</p></li><li class="m"><h3>Dust physics</h3><p>Dust settles, blocks light and builds up until rain or a cleaner removes it.</p></li><li class="r"><h3>Learned correction</h3><p>A Gaussian process studies 43 field readings and learns where the physics is wrong.</p></li><li class="m"><h3>A range, not a number</h3><p>120 versions of the model vote. Where they disagree, the range widens.</p></li></ol>
+<p class="eq">log loss = <span class="m">log physics(dust, rain, sun)</span> + <span class="r">learned correction(climate)</span></p>
+<p>Both parts are trained together, so the physics parameters are learned too. Field data pushed three of them well away from the textbook values: rain needs about 5 mm in a day to wash a panel, not 1 mm. Heavy dust can block about half the light, not a third. And the same dust does far less harm in very dry air.</p></section>
+
+<section class="pair"><figure><h3>The same dust costs far less in dry air</h3><p>Loss relative to a site at 45% humidity, everything else equal.</p><svg id="hum" height="300" role="img" aria-label="Learned effect of humidity on loss"></svg><figcaption>Middle estimate and 80% band. Dew probably cements dust to the glass, but this is a pattern in 29 places, not proof of the cause.</figcaption></figure>
+<figure><h3>On places it had never seen, physics plus learning did best</h3><p>Typical error, as a multiple of the measured loss. Closer to 1 is better.</p><svg id="bench" height="380" role="img" aria-label="Typical error of twelve models"></svg><figcaption>The neural network nearly ties on new places and falls behind on new regions. With 29 places, that lead is likely but not certain.</figcaption></figure></section>
+
+<section><figure><h2>Predicted against measured</h2><p>Each reading was predicted by a model that had never seen that place. <span id="fit"></span></p><svg id="scat" height="480" role="img" aria-label="Predicted loss against measured loss for 43 field readings"></svg><p id="stip" class="tip" style="min-height:1.6em"></p>
+<details><summary>All 43 field readings with sources</summary><div class="scroll"><table><thead><tr><th>Place</th><th>Exposure</th><th>Measured</th><th>Predicted, 80% range</th><th>Source</th></tr></thead><tbody id="rows"></tbody></table></div></details></figure></section>
+
+<section class="pair"><div><h2>What it cannot tell you</h2>
+<p>Use this to decide whether a site deserves attention. Do not sign a contract on it.</p>
+<p>A typical miss is almost a factor of two. One map cell is about 44 km wide, so it cannot see a quarry, a dirt road, sea salt or birds.</p>
+<p>The training set is small, and most readings came from abstracts and search extracts, not full papers. The winning model was also picked using the same tests shown here, so expect it to do slightly worse in the wild.</p>
+<p>The global model read about five times too high in the United States. Estimates in the 48 states are therefore multiplied by 0.20, a factor from three US measurement sources, fading out 500 km past the border. On 148 dry-climate roofs not used to set it, the modelled gain after rain fell from 8.0% to 1.4%, against 2.0% measured. We do not know why the US differs, and other places with modest dust and no readings may read too high too.</p>
+<p>Every range assumes the weather of 2023 to 2025 and a clean system that delivers 80% of its ideal output.</p></div>
+<div><h2>Eight readings would teach it the most</h2><p>The model picked these cities by how much each would shrink uncertainty between 45°S and 45°N. They stand for climates it has barely seen.</p><ol id="next" style="padding-left:1.3em;margin:.6em 0;columns:2"></ol>
+<p id="nextn"></p></div></section>
+
+<section><h2>Data and code</h2>
+<p>Dust: Copernicus CAMS through Open-Meteo. Sun, rain, humidity and wind: NASA POWER. Dust physics: <a href="https://doi.org/10.1109/JPHOTOV.2019.2919628">Coello and Boyle 2019</a>. City price suggestions are business averages from <a href="https://www.globalpetrolprices.com/electricity_prices/">GlobalPetrolPrices</a>, except the UAE (DEWA top business tariff). The default cleaning cost is close to a <a href="https://doi.org/10.3390/su11102850">Doha study's</a> USD 0.29 per panel.</p>
+<p>The file check on this page was tested on 134 cases where we knew the true loss, built from real roofs and the weather of eight dusty places. The middle miss was 1.4 percentage points and the 80% range held 81% of the time. Systems that were never washed are harder: 2.6 points and 71%.</p>
+<p>The same models run from the command line. That version has finer weather, any date since 2001, and writes a full report:</p><pre><code>dustcost at 13.51 2.11 --kwp 100 --price 0.17 --clean-cost 60 --measured 30 9
+dustcost mine plant.csv 13.51 2.11 --kwp 100 --price 0.17 --wash-cost 60 --report report.html</code></pre></section>
+</main><footer>dustcost 0.3, open source under the MIT licence. Model estimates, not measurements.</footer>
+<script src="engine.js"></script><script src="app.js"></script><script src="own.js"></script></body></html>

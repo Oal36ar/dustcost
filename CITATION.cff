@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it.
+title: "dustcost: what it costs to leave solar panels dirty, anywhere on Earth"
+type: software
+authors:
+  - name: dustcost contributors
+version: 0.3.0a1
+date-released: 2026-12-25
+license: MIT
+keywords: [solar, photovoltaics, soiling, dust, Bayesian, Gaussian process]
