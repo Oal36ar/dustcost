@@ -3,7 +3,8 @@ message: If you use this software, please cite it.
 title: "dustcost: what it costs to leave solar panels dirty, anywhere on Earth"
 type: software
 authors:
-  - name: dustcost contributors
+  - family-names: Al Attar
+    given-names: Omar
 version: 0.3.0a1
 date-released: 2026-12-25
 license: MIT

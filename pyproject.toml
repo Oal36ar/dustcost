@@ -8,7 +8,7 @@ description = "What does it cost to leave solar panels dirty, anywhere on Earth?
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
-dependencies = ["numpy", "xarray", "zarr", "fsspec", "s3fs", "dask", "omfiles", "pandas", "pvlib>=0.11"]
+dependencies = ["numpy", "xarray", "zarr", "fsspec", "s3fs", "dask", "omfiles", "pandas", "pvlib>=0.11", "matplotlib"]
 [project.optional-dependencies]
 train = ["jax", "numpyro", "scikit-learn"]
 dev = ["pytest", "global-land-mask"]
