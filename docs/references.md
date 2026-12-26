@@ -68,8 +68,9 @@ The files in this repository hold averaged or simplified versions of these sourc
 | Ghana | [PURC, from 1 July 2026](https://purc.com.gh/attachment/346541-20260729120703.pdf), non-residential, above 300 kWh a month | GHS 2.2404 | 0.186 |
 | Nigeria | [NERC, May 2026](https://nerc.gov.ng/wp-content/uploads/2026/05/IE_MYTO_MAY_2026.pdf), Ikeja Electric in Ogun State, Band A | NGN 209.50 | 0.150 |
 | Egypt | [EgyptERA, from April 2026](https://egyptera.org/en/TarrifApril2026.aspx), commercial, above 1,000 kWh a month | EGP 2.79 | 0.052 |
+| UAE | [DEWA, December 2026](https://www.dewa.gov.ae/en/consumer/billing/slab-tariff), Dubai, commercial, above 6,000 kWh a month: AED 0.38 plus AED 0.06 fuel surcharge | AED 0.44 | 0.120 |
 
-These are before tax and leave out fixed charges, at the [exchange rates](https://www.exchangerate-api.com) of 25 December 2026. In South Africa, a business with solar connected to the grid must use a time-of-use tariff, so its real price changes through the day. In Nigeria, bands B to E pay about NGN 31 to 70. The UAE price is DEWA's top business tariff. For all other countries the page starts at 0.15, a placeholder with no source.
+These are before tax and leave out fixed charges, at the [exchange rates](https://www.exchangerate-api.com) of 25 December 2026. In South Africa, a business with solar connected to the grid must use a time-of-use tariff, so its real price changes through the day. In Nigeria, bands B to E pay about NGN 31 to 70. In the UAE, DEWA sets the fuel surcharge each month and lower bands pay AED 0.29 to 0.38 with it. DEWA's page blocks automated access, so its two figures were read from a search engine's copy on 26 December 2026. For all other countries the page starts at 0.15, a placeholder with no source.
 
 - [pvlib](https://pvlib-python.readthedocs.io), [NumPyro](https://num.pyro.ai), [JAX](https://docs.jax.dev)
 - [GeoNames](https://www.geonames.org): city names and positions on the page. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
